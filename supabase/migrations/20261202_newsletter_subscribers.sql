@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS newsletter_subscribers (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 
--- RLS: anon puede insertar; solo admin puede leer
+-- RLS: anon puede insertar; solo admin puede leer (mismo patrón que orders/purchases)
 ALTER TABLE newsletter_subscribers ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "anon puede suscribirse"
@@ -18,4 +18,4 @@ CREATE POLICY "solo admin puede leer suscriptores"
   ON newsletter_subscribers
   FOR SELECT
   TO authenticated
-  USING (auth.role() = 'authenticated');
+  USING (public.is_admin());
