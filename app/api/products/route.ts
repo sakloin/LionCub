@@ -44,7 +44,7 @@ export async function GET() {
       sizes,
       colors,
       gender: p.gender ?? "Unisex",
-      material: "100% Algodón Pima",
+      material: (p.category === "Mantas" || p.name?.startsWith("Manta")) ? "" : "100% Algodón Pima",
       has_offer: p.has_offer ?? false,
       image_url: p.image_url ?? `/products/${p.id}.jpeg`,
       active: p.active,
